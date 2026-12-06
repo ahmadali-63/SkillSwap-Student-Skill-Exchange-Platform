@@ -1,0 +1,23 @@
+{
+  "name": "skillswap-student-platform",
+  "version": "1.0.0",
+  "description": "SkillSwap – Peer-to-Peer Student Skill Exchange Platform built with Node.js, Express.js, HTML5, CSS3, and Bootstrap 5",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "skillswap",
+    "nodejs",
+    "express",
+    "bootstrap5",
+    "student-project",
+    "web-engineering"
+  ],
+  "author": "Ahmad Ali",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

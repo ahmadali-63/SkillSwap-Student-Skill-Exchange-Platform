@@ -1,69 +1,45 @@
 # 🎓 SkillSwap – Student Skill Exchange Platform
 
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap_5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![JavaScript ES6+](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Status](https://img.shields.io/badge/Status-Completed%20%26%20Interactive-success?style=for-the-badge)]()
+[![Status](https://img.shields.io/badge/Status-Full--Stack%20Ready-success?style=for-the-badge)]()
 [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/ahmadali-63/SkillSwap-Student-Skill-Exchange-Platform)
 
 ---
 
 ## 📌 Project Overview
 
-**SkillSwap** is a peer-to-peer student skill exchange web application developed for college and university campuses. The platform eliminates monetary barriers to learning by enabling students to trade academic tutoring, technical skills, creative design, and language practice through mutual, equal-time knowledge exchanges.
+**SkillSwap** is a full-stack peer-to-peer student skill exchange web application built with **Node.js**, **Express.js**, **HTML5**, **CSS3**, **Bootstrap 5.3**, and **Vanilla JavaScript**. The platform enables college and university students to exchange academic tutoring, programming help, creative design, and language practice without monetary transactions.
 
-Built as a **5th Semester Web Engineering / Academic Coursework Project**, the application emphasizes semantic HTML5 markup, responsive CSS3 design, Bootstrap 5.3 UI components, and an interactive JavaScript engine that provides dynamic search, routing, modal proposals, profile generation, and local state persistence.
-
----
-
-## 🚀 Key Features & Functionality
-
-### 1. 🏠 Interactive Landing Page (`index.html`)
-- **Hero Quick Search Bar**: Users can input skills they wish to learn and teach. Submissions pass query parameters directly to the directory (`explore.html?learn=...&teach=...`) and auto-trigger live filtering.
-- **Popular Skill Categories**: Quick-navigation cards for Coding & Web, Academics & Math, UI/UX Design, Foreign Languages, Multimedia, and Music.
-- **Community Highlights & Testimonials**: Showcases real-world student swap scenarios, ratings, and feedback.
-- **Platform Metrics**: Live counters for verified students, cataloged skills, and exchanged hours.
-
-### 2. 🔍 Real-Time Skill Directory (`explore.html`)
-- **Instant Keyword Search**: Live filter querying student names, degrees, offered skills, and requested topics with zero delay.
-- **Category Filter Pills**: Interactive buttons filtering cards by domain (*All*, *Programming*, *Academics*, *Design*, *Languages*, *Multimedia*).
-- **Dynamic Counter & Empty State**: Live counter badge reflecting visible students and a friendly reset fallback state when no matches are found.
-- **Quick Swap Modal**: Allows students to send a proposal directly from any card with pre-filled partner details.
-
-### 3. 👤 Dynamic Student Profiles (`profile.html`)
-- **Query Parameter-Driven Engine**: Dynamically populates student data (`profile.html?student=Hamza%20Tariq`, `Bilal%20Hassan`, etc.) from an internal database.
-- **Skill Proficiency Bars**: Visual percentage progress bars highlighting each student's mastery in offered topics.
-- **Weekly Availability Schedule**: Detailed timetable of campus study hours, labs, and online slots.
-- **Interactive Review System**: Includes a **"Leave Review"** modal that allows users to rate peers (1–5 stars) and immediately renders the new feedback on the profile.
-
-### 4. 📊 Comprehensive Student Dashboard (`dashboard.html`)
-- **Metric Cards**: Real-time stats for Active Swaps, Pending Requests, Total Hours Exchanged, and Rating.
-- **Incoming Requests**: Interactive **Accept** and **Decline** actions that update status badges, decrement pending counts, and display toast alerts.
-- **Outgoing Proposals**: Dynamically renders proposals dispatched by the user, stored in `localStorage`, complete with withdrawal capabilities.
-- **Scheduled Sessions**: Displays upcoming confirmed exchanges with simulated **"Join Google Meet"** room actions.
-- **Active Skills Catalog & "List New Skill" Modal**: Allows students to list new skills (teaching or seeking) which dynamically render into the dashboard.
-
-### 5. 🔄 Dedicated Proposal Wizard (`swap-request.html`)
-- **Multi-Step Proposal Form**: Auto-populates exchange partners and topics from query parameters.
-- **Schedule & Mode Selection**: Choose between campus library study rooms, computer labs, or online video meetings with date/time pickers.
-- **Automatic Sync**: Dispatched proposals are stored in `localStorage` and automatically redirect to the user's dashboard.
-
-### 6. 🔐 Student Authentication (`login.html` & `register.html`)
-- **Teacher / Evaluator Auto-Fill Buttons**: One-click **"Auto Fill"** demo buttons on both login and registration forms to allow instant grading without manual typing.
-- **Client-Side Session Simulation**: Stores user session details in `localStorage` and synchronizes the student's name across the navbar.
+Developed for **5th Semester Web Engineering / Academic Coursework**, the backend provides modular Express REST APIs with JSON file persistence (`data/db.json`) while serving a responsive, mobile-first frontend from `/public`.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## 🚀 Key Features
 
-| Layer | Technologies Used | Implementation Details |
+- **Express.js Backend & REST API**: Modular route handlers for authentication, student directory, swap proposals, scheduled sessions, skill catalogs, and peer reviews.
+- **Persistent JSON Data Store (`data/db.json`)**: Automatically initialized via `utils/db.js`; all logins, registrations, new skills, swap requests, accept/decline actions, and reviews persist across refreshes and server restarts.
+- **Interactive Landing Page (`/`)**: Hero quick search passing query parameters directly to the skill directory, category cards, and featured mentors.
+- **Real-Time Skill Directory (`/explore`)**: Live keyword search, category filtering, dynamic student cards (including newly registered accounts), and a Quick Swap modal connected to `POST /api/swaps`.
+- **Dynamic Student Profiles (`/profile`)**: Fetches individual student records from `/api/students/:name` and saves peer ratings via `POST /api/students/:name/reviews`.
+- **Student Dashboard (`/dashboard`)**: Accept or decline incoming swap requests, withdraw outgoing proposals, view confirmed sessions, and add/remove skills via `/api/skills`.
+- **Proposal Creation Wizard (`/swap-request`)**: Dynamically loads peers from `/api/students`, pre-fills query parameters, and dispatches swap proposals to the server.
+- **Student Portal Auth (`/login` & `/register`)**: Demo evaluator **Auto Fill** buttons alongside real backend registration and authentication via `/api/auth/*`.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Markup** | **HTML5** | Semantic tags (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`), accessible form controls, and modal structures. |
-| **Styling** | **CSS3** | Custom CSS variables (color tokens, gradients), responsive flexbox/grid layouts, card hover lift transitions, and custom scrollbars. |
-| **Framework** | **Bootstrap 5.3** | Responsive grid system, navbar toggler, pill badges, modal dialogs, tab panes, and alerts. |
-| **Iconography** | **Bootstrap Icons 1.11** | Clean iconography across cards, buttons, badges, and navigation links. |
-| **Interactivity** | **Vanilla JavaScript (ES6+)** | DOM manipulation, URL search parameter parsing, mock database management, toast notifications, and `localStorage` persistence. |
+| **Runtime** | **Node.js** | Server-side JavaScript runtime environment. |
+| **Backend Framework** | **Express.js (`^4.21.2`)** | Routing, middleware, static asset serving, and REST API endpoints. |
+| **Database** | **JSON File Store (`data/db.json`)** | Lightweight zero-config persistence managed by `utils/db.js`. |
+| **Frontend Markup & UI** | **HTML5, CSS3, Bootstrap 5.3** | Semantic markup, custom CSS variables, responsive grids, modals, and icons. |
+| **Client Interactivity** | **Vanilla JS (`fetch` API)** | Communicates asynchronously with Express REST endpoints and updates DOM + Toasts. |
 
 ---
 
@@ -72,73 +48,104 @@ Built as a **5th Semester Web Engineering / Academic Coursework Project**, the a
 ```text
 SkillSwap – Student Skill Exchange Platform/
 │
-├── index.html              # Landing page (hero search, categories, testimonials)
-├── explore.html            # Search & filter directory with quick swap modal
-├── profile.html            # Dynamic student profile with review submission
-├── dashboard.html          # Student dashboard (incoming/outgoing swaps, sessions)
-├── swap-request.html       # Proposal creation wizard with schedule picker
-├── login.html              # Student login with evaluator auto-fill
-├── register.html           # Student registration with demo auto-fill
+├── server.js                   # Express app entry point, middleware, page & API routing
+├── package.json                # Node.js dependencies & npm scripts
+├── .gitignore                  # Ignores node_modules/, .env, and logs
 │
-├── css/
-│   ├── style.css           # Custom theme, CSS variables, card elevations, animations
-│   └── responsive.css      # Custom media queries for mobile and tablet devices
+├── data/
+│   └── db.json                 # Persistent JSON store (auto-seeded on startup)
 │
-├── js/
-│   └── main.js             # Core JS engine: routing, database, search, modals, toasts
+├── utils/
+│   └── db.js                   # Database read/write helpers & initial seed generator
 │
-├── assets/
-│   ├── images/             # Image directory for student avatars and graphics
-│   └── icons/              # Custom brand icons and assets
+├── routes/
+│   ├── authRoutes.js           # /api/auth (me, login, register, logout)
+│   ├── studentRoutes.js        # /api/students (list/filter, profile, add review)
+│   ├── swapRoutes.js           # /api/swaps (list, create, accept, decline, withdraw)
+│   └── skillRoutes.js          # /api/skills (list, add, delete)
 │
-└── README.md               # Project documentation & evaluation guide
+├── public/                     # Static frontend served by Express
+│   ├── index.html              # Landing / Home page
+│   ├── explore.html            # Browse & search skills directory
+│   ├── profile.html            # Dynamic student profile & reviews
+│   ├── dashboard.html          # Student dashboard (requests, sessions, skills)
+│   ├── swap-request.html       # Dedicated swap proposal form
+│   ├── login.html              # Student login page
+│   ├── register.html           # Student registration page
+│   ├── css/
+│   │   ├── style.css           # Custom theme, CSS variables, animations
+│   │   └── responsive.css      # Responsive media queries
+│   ├── js/
+│   │   └── main.js             # Frontend REST API client & UI interactions
+│   └── assets/                 # Images and icons
+│
+└── README.md                   # Project documentation
 ```
 
 ---
 
-## 💻 Quick Evaluation & Viva Walkthrough
+## 🔌 REST API Endpoints
 
-To review and grade the project in less than 3 minutes, follow these steps:
-
-1. **Launch the Project**:
-   - Double-click [`index.html`](file:///c:/Users/Nur%20Sultan/Desktop/5TH%20SEM%20WORK/SkillSwap%20%E2%80%93%20Student%20Skill%20Exchange%20Platform/index.html) or run with **VS Code Live Server**.
-2. **Test One-Click Login**:
-   - Go to [`login.html`](file:///c:/Users/Nur%20Sultan/Desktop/5TH%20SEM%20WORK/SkillSwap%20%E2%80%93%20Student%20Skill%20Exchange%20Platform/login.html), click the yellow **"Auto Fill"** button, then click **"Log In to SkillSwap"**.
-3. **Test Dashboard Interactivity**:
-   - On [`dashboard.html`](dashboard.html), click **"Accept Swap"** on Neha Ahmed's request. Notice the status turns green, the incoming count decreases, and a confirmation toast appears.
-   - Click **"List New Skill"**, enter a skill (e.g., `React Fundamentals`), and click **Add**. The new skill card appears dynamically.
-4. **Test Real-Time Directory & Search**:
-   - Go to [`explore.html`](explore.html), type `"Python"` or `"Calculus"` into the search box.
-   - Click the category buttons (*Academics*, *Design*, *Programming*) to observe instant client-side filtering.
-5. **Test Dynamic Profile Switching**:
-   - Click **"Profile"** on any card (e.g. *Bilal Hassan* or *Hamza Tariq*).
-   - Notice that [`profile.html`](file:///c:/Users/Nur%20Sultan/Desktop/5TH%20SEM%20WORK/SkillSwap%20%E2%80%93%20Student%20Skill%20Exchange%20Platform/profile.html) automatically updates the avatar, bio, roll number, schedule, and reviews for that specific student.
-   - Click **"Leave Review"**, select 5 stars, submit, and watch the review prepend live to the list.
-6. **Test Sending a Proposal**:
-   - Click **"Swap"** on any student card, fill in the terms, and submit. You will be redirected to the dashboard, where the new proposal appears under **"Outgoing Proposals"**.
-
----
-
-## 🎯 5th Semester Coursework Objectives Achieved
-
-- [x] **Semantic Markup**: Proper document outline with accessible form labels, ARIA attributes, and structured sections.
-- [x] **Responsive Mobile-First Layout**: Fully fluid across mobile, tablet, and desktop viewports using Bootstrap grid and custom media queries.
-- [x] **Component Architecture**: Modular cards, modal dialogs, tab navigation, and toasts without framework overhead.
-- [x] **Interactive DOM Scripting**: Dynamic event handling, real-time string filtering, parameter parsing, and client-side data persistence.
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Server health status check |
+| `GET` | `/api/auth/me` | Fetch currently signed-in student |
+| `POST` | `/api/auth/login` | Authenticate student by university email & password |
+| `POST` | `/api/auth/register` | Register a new student and add to directory |
+| `POST` | `/api/auth/logout` | Clear current user session |
+| `GET` | `/api/students` | List students (supports `?category=` & `?search=`) |
+| `GET` | `/api/students/:name` | Fetch a student's full profile and reviews |
+| `POST` | `/api/students/:name/reviews` | Submit a new peer rating & review |
+| `GET` | `/api/swaps` | Fetch incoming requests, outgoing proposals, and sessions |
+| `POST` | `/api/swaps` | Create a new outgoing swap proposal |
+| `PATCH` | `/api/swaps/incoming/:id/accept` | Accept an incoming request and schedule a session |
+| `DELETE` | `/api/swaps/incoming/:id` | Decline/remove an incoming swap request |
+| `DELETE` | `/api/swaps/outgoing/:id` | Withdraw an outgoing proposal |
+| `GET` | `/api/skills` | List current user's active skills |
+| `POST` | `/api/skills` | Add a new teaching or seeking skill |
+| `DELETE` | `/api/skills/:id` | Remove a skill from the catalog |
 
 ---
 
-## 🔮 Future Enhancements
+## 💻 Getting Started (Running with Node.js)
 
-- **Real-Time WebSockets**: In-browser instant messaging between students during active swaps.
-- **Backend API Integration**: Connect to Node.js/Express with MongoDB or PostgreSQL for multi-campus persistence.
-- **Time Banking Ledger**: Automated 1:1 credit system rewarding students who teach more hours.
-- **WebRTC Video Rooms**: Integrated peer-to-peer audio/video calling within the browser.
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher recommended) and `npm`.
+
+### Installation & Setup
+1. Navigate to the project folder:
+   ```bash
+   cd "SkillSwap – Student Skill Exchange Platform"
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the Express server:
+   ```bash
+   npm start
+   ```
+   *(Or for auto-reload during development: `npm run dev`)*
+4. Open your browser and visit:
+   - **Home**: `http://localhost:3000/`
+   - **Explore**: `http://localhost:3000/explore`
+   - **Dashboard**: `http://localhost:3000/dashboard`
+   - **Login**: `http://localhost:3000/login`
+
+---
+
+## 🧪 Quick Evaluation Walkthrough
+
+1. Open `http://localhost:3000/login`, click **"Auto Fill"**, and submit to sign in via `/api/auth/login`.
+2. On the **Dashboard**, accept an incoming request (`PATCH /api/swaps/incoming/:id/accept`) and watch it appear under **Scheduled Sessions** — refresh the page to see changes persist in `data/db.json`.
+3. Click **"List New Skill"** to add a skill (`POST /api/skills`).
+4. Visit **Explore** (`http://localhost:3000/explore`), search or filter by category, and send a **Quick Swap** proposal (`POST /api/swaps`).
+5. Open any student's **Profile** and submit a review (`POST /api/students/:name/reviews`) to verify live rating updates and persistence.
 
 ---
 
 ## 📄 Academic Attribution & Repository
 
 - **Repository**: [ahmadali-63/SkillSwap-Student-Skill-Exchange-Platform](https://github.com/ahmadali-63/SkillSwap-Student-Skill-Exchange-Platform)
-- **Course**: 5th Semester Web Engineering / Web Development Lab
-- Developed for educational and academic evaluation purposes.
+- **Course**: 5th Semester Web Engineering / Web Development Project
+- Built for educational and academic evaluation purposes.
